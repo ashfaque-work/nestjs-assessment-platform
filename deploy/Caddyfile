@@ -3,6 +3,17 @@
 assess.ashfaqueahmad.com {
 	encode gzip
 
+	# On every response, API included. Deferred so they replace, not duplicate, anything upstream sets.
+	header {
+		defer
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Content-Security-Policy "frame-ancestors 'none'"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=()"
+	}
+
 	# The web app's built files: named by content hash, so cached for good; missing ones are 404s
 	handle /assets/* {
 		root * /srv/web
